@@ -12,13 +12,13 @@
         <title>Simple Budget</title>
     </head>
     <body>
-        <nav>
+        <nav aria-label="Main">
             <div class="outer">
-                <a href="/">Reports</a>
-                <a href="/accounts">Accounts</a>
-                <a href="/envelopes">Envelopes</a>
-                <a href="/goals">Goals</a>
-                <a href="/preferences">Preferences</a>
+                <a href="/"{% if layout.section == crate::Section::Reports %} aria-current="page"{% endif %}>Reports</a>
+                <a href="/accounts"{% if layout.section == crate::Section::Accounts %} aria-current="page"{% endif %}>Accounts</a>
+                <a href="/envelopes"{% if layout.section == crate::Section::Envelopes %} aria-current="page"{% endif %}>Envelopes</a>
+                <a href="/goals"{% if layout.section == crate::Section::Goals %} aria-current="page"{% endif %}>Goals</a>
+                <a href="/preferences"{% if layout.section == crate::Section::Preferences %} aria-current="page"{% endif %}>⚙️</a>
             </div>
         </nav>
         <main>

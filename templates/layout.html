@@ -9,25 +9,24 @@
         <link rel="stylesheet"
               href="{{ layout.asset("assets/input.css") | safe }}"
               nonce="{{ layout.nonce }}">
-	<title>Simple Budget</title>
+        <title>Simple Budget</title>
     </head>
     <body>
-        <div>
-            <nav>
-		<div>
+        <nav>
+            <div class="outer">
                 <a href="/">Reports</a>
                 <a href="/accounts">Accounts</a>
                 <a href="/envelopes">Envelopes</a>
                 <a href="/goals">Goals</a>
                 <a href="/preferences">Preferences</a>
-		</div>
-	    </nav>
-            <main>
-                {% block content %}{% endblock %}
-            </main>
-        </div>
-        <script type="module"
-                src="{{ layout.asset("assets/index.ts") | safe }}"
-                nonce="{{ layout.nonce }}"></script>
-    </body>
+            </div>
+        </nav>
+        <main>
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script type="module"
+            src="{{ layout.asset("assets/index.ts") | safe }}"
+            nonce="{{ layout.nonce }}"></script>
+</body>
 </html>

@@ -1,5 +1,6 @@
 @scope (nav) {
-  div {
+  .outer {
     display: flex;
+    justify-content: space-between;
   }
 }

@@ -12,21 +12,22 @@
         <title>Simple Budget</title>
     </head>
     <body>
-        <nav aria-label="Main">
-            <div class="outer">
-                <a href="/"{% if layout.section == crate::Section::Reports %} aria-current="page"{% endif %}>Reports</a>
-                <a href="/accounts"{% if layout.section == crate::Section::Accounts %} aria-current="page"{% endif %}>Accounts</a>
-                <a href="/envelopes"{% if layout.section == crate::Section::Envelopes %} aria-current="page"{% endif %}>Envelopes</a>
-                <a href="/goals"{% if layout.section == crate::Section::Goals %} aria-current="page"{% endif %}>Goals</a>
-                <a href="/preferences"{% if layout.section == crate::Section::Preferences %} aria-current="page"{% endif %}>⚙️</a>
-            </div>
-        </nav>
+        {% block nav %}
+            <nav aria-label="Main">
+                <div class="outer">
+                    <a href="/"{% if layout.section == crate::Section::Reports %} aria-current="page"{% endif %}>Reports</a>
+                    <a href="/accounts"{% if layout.section == crate::Section::Accounts %} aria-current="page"{% endif %}>Accounts</a>
+                    <a href="/envelopes"{% if layout.section == crate::Section::Envelopes %} aria-current="page"{% endif %}>Envelopes</a>
+                    <a href="/goals"{% if layout.section == crate::Section::Goals %} aria-current="page"{% endif %}>Goals</a>
+                    <a href="/preferences"{% if layout.section == crate::Section::Preferences %} aria-current="page"{% endif %}>⚙️</a>
+                </div>
+            </nav>
+        {% endblock %}
         <main>
             {% block content %}{% endblock %}
         </main>
-    </div>
-    <script type="module"
-            src="{{ layout.asset("assets/index.ts") | safe }}"
-            nonce="{{ layout.nonce }}"></script>
-</body>
+        <script type="module"
+                src="{{ layout.asset("assets/index.ts") | safe }}"
+                nonce="{{ layout.nonce }}"></script>
+    </body>
 </html>

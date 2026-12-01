@@ -19,7 +19,7 @@
                     <a href="/accounts"{% if layout.section == crate::Section::Accounts %} aria-current="page"{% endif %}>Accounts</a>
                     <a href="/envelopes"{% if layout.section == crate::Section::Envelopes %} aria-current="page"{% endif %}>Envelopes</a>
                     <a href="/goals"{% if layout.section == crate::Section::Goals %} aria-current="page"{% endif %}>Goals</a>
-                    <a href="/preferences"{% if layout.section == crate::Section::Preferences %} aria-current="page"{% endif %}>⚙️</a>
+                    <a href="/preferences" class="settings" aria-label="Preferences" title="Preferences"{% if layout.section == crate::Section::Preferences %} aria-current="page"{% endif %}>⚙️</a>
                 </div>
             </nav>
         {% endblock %}

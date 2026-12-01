@@ -4,7 +4,10 @@
     top: 0;
     z-index: 10;
     background: var(--color-bg);
-    border-bottom: 1px solid var(--color-border);
+    /* Inset shadow instead of a border so the active link's underline can
+       sit on top of it without a negative margin (which would be clipped by
+       the scroll container below). */
+    box-shadow: inset 0 -1px 0 var(--color-border);
   }
 
   .outer {
@@ -13,20 +16,32 @@
     max-width: var(--content-width);
     margin-inline: auto;
     padding-inline: var(--space-3);
+    /* Never let the nav widen the page; scroll within the bar instead. */
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .outer::-webkit-scrollbar {
+    display: none;
   }
 
   a {
     flex-shrink: 0;
     padding-block: var(--space-3);
     border-bottom: 2px solid transparent;
-    margin-bottom: -1px;
     color: var(--color-text-muted);
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
+    -webkit-tap-highlight-color: transparent;
     transition:
       color 0.15s,
       border-color 0.15s;
+  }
+
+  .settings {
+    margin-inline-start: auto;
   }
 
   a:hover {
@@ -39,8 +54,35 @@
   }
 
   a:focus-visible {
+    /* Negative offset keeps the ring inside the scroll container. */
     outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline-offset: -2px;
     border-radius: 2px;
+  }
+
+  @media (max-width: 40rem) {
+    .outer {
+      gap: 0;
+      padding-inline: var(--space-1);
+    }
+
+    /* Spread links across the full width so each gets a wide tap target. */
+    a {
+      flex: 1 0 auto;
+      padding-inline: var(--space-2);
+      font-size: 0.9375rem;
+      text-align: center;
+    }
+
+    .settings {
+      flex-grow: 0;
+      margin-inline-start: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
   }
 }

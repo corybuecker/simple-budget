@@ -19,9 +19,7 @@
                         <tr id="account_{{ id }}">
                             <th scope="row">{{ account.name }}</th>
                             <td data-controller="formatter"
-                                data-formatter-currency-value="{{ account.amount }}">
-                                {{ account.amount }}
-                            </td>
+                                data-formatter-currency-value="{{ account.amount }}">{{ account.amount }}</td>
                             <td>{% if account.debt %} Yes {% else %} No {% endif %}</td>
                             <td>
                                 <div>

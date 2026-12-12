@@ -28,7 +28,7 @@ use tower_http::{services::ServeDir, trace::TraceLayer};
 use tracing::{Level, debug};
 use utilities::dates::TimeProvider;
 
-#[derive(Serialize, Clone, Debug)]
+#[derive(Serialize, Clone, Debug, PartialEq)]
 pub enum Section {
     Reports,
     Accounts,

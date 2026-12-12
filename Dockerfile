@@ -11,7 +11,7 @@ RUN npm install -g pnpm@11.11.0
 RUN pnpm install --frozen-lockfile
 RUN pnpm build
 
-FROM rust:1.99.1-trixie@sha256:8a4e90c7946b74626488b1446f712c0fe0ed1a596cbd3d871684bc9c5433ae07 AS builder
+FROM rust:1.100.0-trixie@sha256:e84068000361bf3d4a5ba2b7647f62893528b1eb9f847d7a23b493f5ce8ea254 AS builder
 RUN mkdir -p /app
 COPY Cargo.toml Cargo.lock /app
 COPY src /app/src

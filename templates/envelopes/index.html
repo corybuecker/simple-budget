@@ -18,9 +18,7 @@
                         <tr id="envelope_{{ id }}">
                             <th scope="row">{{ envelope.name }}</th>
                             <td data-controller="formatter"
-                                data-formatter-currency-value="{{ envelope.amount }}">
-                                {{ envelope.amount }}
-                            </td>
+                                data-formatter-currency-value="{{ envelope.amount }}">{{ envelope.amount }}</td>
                             <td>
                                 <div>
                                     <a href="/envelopes/{{ id }}">Edit</a>

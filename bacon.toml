@@ -9,7 +9,7 @@
 
 default_job = "check"
 env.CARGO_TERM_COLOR = "always"
-watch = ["templates"]
+watch = ["templates", "static"]
 
 [jobs.check]
 command = ["cargo", "check"]

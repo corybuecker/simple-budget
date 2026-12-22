@@ -161,9 +161,7 @@ impl Goal {
     ) -> Result<Self, AppError> {
         let row = client
             .query_one(
-                "SELECT goals.* FROM goals
-                INNER JOIN users ON users.id = goals.user_id
-                WHERE users.id = $1 AND goals.id = $2",
+                "SELECT goals.* FROM goals INNER JOIN users ON users.id = goals.user_id WHERE users.id = $1 AND goals.id = $2",
                 &[&user_id, &id],
             )
             .await
